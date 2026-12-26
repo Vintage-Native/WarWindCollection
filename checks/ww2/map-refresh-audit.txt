@@ -1,0 +1,95 @@
+Map-object refresh audit — 2026-12-06
+
+Result: FAILED. No implementation changes made. Original-behavior parity is not
+certified. This audit isolates stale rendering; it does not verify all game rules.
+
+Reproduce:
+  sh scripts/build-sdl3.sh --ww2
+  python3 checks/ww2/run-map-refresh-audit.py
+The runner compiles checks/ww2/map-refresh-audit.cpp against current application
+objects. Exit1 means observed failures. Latest result:62 passed,11 failed.
+
+Test method:
+Compare a renderer already populated with old state against a fresh renderer
+baked with the intended new scenery. Render actual indexed pixels using installed
+game graphics. Assert that fixture images differ, so blank/occluded test images
+cannot accidentally count as successful invalidation. For sprite queues, compare
+warm and cold renderer output after move/frame/blend changes and after removal.
+
+Failures:
+- Tree0 -> harvested25.
+- Harvested25 -> tree0 (regrowth).
+- Tree0 -> burning152.
+- Burning152 -> empty370.
+- Empty370 -> crater63.
+- Crater63 -> crater60.
+- Scenery172 -> empty370.
+- Empty370 -> scenery172.
+- Animated resource252 -> empty370.
+- Scenery36 -> empty370 (clearing).
+- Minimap tree0 -> harvested25 retains initial resource color.
+
+Common cause (verified source + renderer pixel tests):
+source/ww2/sdl3/render_queue.cpp:173 bake_terrain builds terrain_surface,
+animated_scenery, and minimap_terrain from initial level bytes. No SDL rendering
+path consumes MovementWorld::scenery_changes. render_world:266 copies the same
+terrain_surface; animated scenery uses the initial list and base IDs.
+render_minimap:451 uses initial minimap_terrain colors.
+
+Writers affected by the same missing connection (source review):
+core/economy.cpp:364 harvest; :879 impact residue; :987 clearing.
+core/area_damage.cpp:36 impact residue; :577 burning.
+core/spells.cpp:733 regrowth.
+core/buildings_part1.cpp:787 construction footprint clearing.
+core/unit_step.cpp:954/:968 transient scenery creation/removal.
+core/post.cpp:765 deferred clearing.
+core/warsav.cpp:1226 restores scenery changes from saves, also needing renderer
+synchronization. Save/reload pixel parity was not exercised by this audit.
+
+Original evidence:
+Harvest0x429780 branch0x429b8b computes replacement at0x429c24..0x429c6f;
+success writes0x72b192+6*(128*y+x) at0x429df3 and calls redraw0x46aef0.
+Entity base0x5c8d60,stride640,owner+0x4a,cargo+0xba/+0xbe/+0xc2.
+See tree-harvest-review.txt and check-tree-harvest-scenery.py (54 original
+replacement decisions pass). check-gather-pickup.py also completed22 original
+pickup/wait/full/etc cases; successful local s0/s4/s7 all wrote scenery25 for
+that cell. Minimap initialization0x478e67..0x478e8f tests resource0..8; pickup
+updates minimap color in0x429d6b..0x429dbe before writing scenery. Exact minimap
+reveal/history behavior still needs a differential test, not just fresh-render
+comparison. Confidence: original harvest mutation/redraw verified; complete
+fog-memory parity unknown.
+
+Passing renderer checks:
+- Categories1..9: sprite appears, moves, changes frame/blend, disappears.
+  These are controlled submissions through the actual WorldRenderer queue, using
+  a known visible sprite bank for each category. They prove queue/cache freshness,
+  NOT that every unit/building/item/effect state submits the correct original
+  sprite. Existing world_draws dispatch/lifecycle tests remain necessary.
+- Projectiles: appears, changes animation, disappears.
+- Beams: appears, disappears.
+- Fog: applied and removed without retaining old pixels.
+- The sprite-frame cache stores decoded assets keyed by resource entry/frame;
+  it does not cache an entity's position or live animation state.
+
+Reviewed paths with additional limits:
+- core/sprites.cpp dispatch_world_sprite/submit_world_sprite reads entity fields
+  and submits current state; start_recording_world_draws clears each step.
+  SDL world_queue resets every render. No equivalent load-time entity-image
+  cache found. Original addresses are annotated at each submission site there.
+- Buildings retain remembered state under fog and building_ghosts. That memory
+  is intentional behavior, not grounds to remove caching. Existing roof check
+  passes56 original decisions. Exhaustive ghost deletion/reveal not tested here.
+- Minimap unit/building markers rebuild their queue from live entities; their
+  ownership, movement, deletion, layer rotation and fog rules need broader
+  original differential coverage before claiming full parity.
+- Projectile fallback uses live shots when drawn_shots is empty; exact original
+  tick-order semantics not established by this refresh test.
+- Animation-list IDs are stale, but frame counters themselves update every render.
+- Base terrain tiles come from immutable WarMap data; no live tile mutation API
+  was found. Editor/trigger-driven terrain parity is not certified.
+- Fog masks/blend tables and decoded asset frames are immutable data caches;
+  removing these caches would not fix stale simulation state.
+
+Baseline build and --verify-diff passed before these audit-only additions;
+no implementation source files were modified. Audit compiler output contains
+no warnings. Full parity remains incomplete because the targeted audit fails.

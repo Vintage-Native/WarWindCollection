@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="sky" x2=".35" y2="1">
+      <stop stop-color="#25455a"/>
+      <stop offset=".6" stop-color="#0d2232"/>
+      <stop offset="1" stop-color="#07121e"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".8" y2=".9">
+      <stop stop-color="#fff7d1"/>
+      <stop offset=".53" stop-color="#ffd28b"/>
+      <stop offset="1" stop-color="#d58539"/>
+    </linearGradient>
+    <radialGradient id="rim" cx=".5" cy=".5" r=".5">
+      <stop offset=".83" stop-color="#226174" stop-opacity="0"/>
+      <stop offset="1" stop-color="#49a5b0" stop-opacity=".52"/>
+    </radialGradient>
+  </defs>
+  <rect x="88" y="88" width="848" height="848" rx="190" fill="url(#sky)" stroke="#385366" stroke-width="5"/>
+  <circle cx="512" cy="512" r="298" fill="url(#rim)" stroke="#beded3" stroke-opacity=".4" stroke-width="4"/>
+  <ellipse cx="512" cy="512" rx="419" ry="142" fill="none" stroke="#ecc485" stroke-width="7" stroke-opacity=".8" transform="rotate(-32 512 512)"/>
+  <path fill="#0b1d2b" opacity=".85" d="M239 366h581L325 462zM316 497h387L395 600zM394 630h234L474 730z" transform="translate(0 15)"/>
+  <path fill="url(#gold)" d="M230 348h588L316 458zM307 483h412L393 592zM389 619h242L472 731z"/>
+  <circle cx="835" cy="267" r="22" fill="#f9cd8b"/>
+</svg>

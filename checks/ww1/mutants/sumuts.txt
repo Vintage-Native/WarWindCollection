@@ -1,0 +1,34 @@
+s_g2 ||| m.w32(G + 2, 0xc0, 0x45794f); ||| m.w32(G + 2, 0xc1, 0x45794f);
+s_ga ||| m.w8(G + 0xa, 0x80, 0x457964); ||| (void)G;
+s_slotn ||| m.u16(Gk + 0x51u * n + 0xb + slot, 0x457985); ||| m.u16(Gk + 0x51u * (n ^ 1) + 0xb + slot, 0x457985);
+s_slotop ||| value_of(flag_op(m, kUnits + 0x78u * m.u16(thing_at(t) + 2, 0x457995) + 0x23, 0x2000000, 2)); ||| value_of(flag_op(m, kUnits + 0x78u * m.u16(thing_at(t) + 2, 0x457995) + 0x23, 0x2000000, 1));
+s_slotw ||| m.w16(Gk + 0x51u * m.u32(0x4b7ad4 + 0x10u * g, 0x4579bb) + 0xb + slot, 0, 0x4579c9); ||| (void)slot;
+s_b4 ||| m.w32(B + 4, k, 0x457a17);  // S2 ||| m.w32(B + 4, k + 1, 0x457a17);  // S2
+s_b0 ||| m.w32(B, value_of(set_ai_profile(m, k, profile)), 0x457a22); ||| m.w32(B, value_of(set_ai_profile(m, k, profile)) + 1, 0x457a22);
+s_708a ||| m.w32(B + 0x708a, 0, 0x457a28);  // S3 ||| (void)0;  // S3
+s_70c7 ||| m.w32(B + 0x70c7, 0, 0x457a30); ||| (void)0;
+s_7089 ||| m.w8(B + 0x7089, 0, 0x457a3f); ||| (void)0;
+s_b8 ||| m.w8(B + 8, flags, 0x457a4a); ||| m.w8(B + 8, flags ^ 1, 0x457a4a);
+s_zero ||| for (std::uint32_t a = B + 9; a < B + 0x7089; ++a) ||| for (std::uint32_t a = B + 9; a < B + 0x7088; ++a)
+s_75f0 ||| m.w32(B + 0x75f0, 0, 0x457a9d); ||| (void)0;
+s_m13 ||| for (std::uint32_t i = 1; i <= 13; ++i) { ||| for (std::uint32_t i = 1; i <= 12; ++i) {
+s_s4 ||| if ((sk >= 1 && sk <= 8) || sk == 9 || sk == 11) {  // S4 ||| if ((sk >= 1 && sk <= 8) || sk == 9) {  // S4
+s_s4b ||| static_cast<std::uint8_t>(bits & ~4) ||| static_cast<std::uint8_t>(bits & ~5)
+s_s5k ||| if ((sk == 9 || sk == 11) && m.u16(0x544192 + player, 0x457b29) == 0 && side() <= 3) {  // S5 ||| if ((sk == 9) && m.u16(0x544192 + player, 0x457b29) == 0 && side() <= 3) {  // S5
+s_s5side ||| && side() <= 3) {  // S5 ||| && side() <= 2) {  // S5
+s_s5sub ||| static_cast<std::uint8_t>(0xc + 10 * side()); ||| static_cast<std::uint8_t>(0xc + 11 * side());
+s_unlink ||| value_of(unlink(m, maps, t, 0, 0));  // 0x457bcf ||| (void)0;
+s_off ||| value_of(flag_op(m, thing_at(t) + 0x10, 0x20, 1));  // 0x457bf0 ||| (void)0;
+s_p70 ||| m.w16(0x544192 + player, t, 0x457bf5); ||| (void)0;
+s_net ||| if (m.u32(0x4b66ec, 0x457bfc) == 1) {  // S6 ||| if (m.u32(0x4b66ec, 0x457bfc) == 2) {  // S6
+s_400 ||| 0x400, flags & 0x10 ? 1 : 2)); ||| 0x400, flags & 0x10 ? 2 : 1));
+s_100 ||| 0x100, flags & 1 ? 2 : 1)); ||| 0x100, flags & 2 ? 2 : 1));
+s_next ||| x = m.u16(thing_at(x) + 0x3d, 0x457cb7)) { ||| x = m.u16(thing_at(x) + 0x41, 0x457cb7)) {
+s_c ||| m.w8(B + 0x75ef, c, 0x4938ce); ||| m.w8(B + 0x75ee, c, 0x4938ce);
+s_ret ||| return 0x7628u * k;\n    }); ||| return 0x7628u;\n    });
+p_01 ||| if (profile != 0 && profile != 1) { ||| if (profile != 0) {
+p_61 ||| m.w32(kUnits + 0x78u * m.u16(thing_at(t) + 2, 0x4784a3) + 0x61, 0xf, 0x4784b2); ||| (void)t;
+p_row ||| const std::uint32_t row = 0x9cu * profile; ||| const std::uint32_t row = 0x98u * profile;
+p_a1 ||| m.w32(a + 1, m.u32(0x4b7d3c + row + 4 * j, 0x4784df), 0x4784e5); ||| m.w32(a + 1, m.u32(0x4b7d40 + row + 4 * j, 0x4784df), 0x4784e5);
+p_a5 ||| m.w32(a + 5, 0, 0x4784f0); ||| (void)a;
+p_ev ||| if (sk >= 1 && sk <= 8) value_of(evaluate_actions(m, k));  // 0x478506 ||| if (sk >= 1 && sk <= 7) value_of(evaluate_actions(m, k));  // 0x478506

@@ -1,0 +1,372 @@
+# War Wind II Enhanced: zh_CN translation.
+msgid ""
+msgstr ""
+"Project-Id-Version: War Wind II Enhanced\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: source/ww2/sdl3/enhanced/enhanced_controls.hpp
+msgid "Attack Ground: select a tile"
+msgstr "攻击地面：选择一个地块"
+
+#: source/ww2/sdl3/enhanced/enhanced_controls.hpp
+msgid "Attack-move: select a destination or enemy"
+msgstr "攻击移动：选择目的地或敌人"
+
+#: source/ww2/sdl3/enhanced/enhanced_controls.hpp
+msgid "Left-click to unload here"
+msgstr "左键点击此处卸载"
+
+#: source/ww2/sdl3/enhanced/enhanced_controls.hpp
+msgid "Click the ground to drop this item"
+msgstr "点击地面以丢弃此物品"
+
+#: source/ww2/sdl3/enhanced/enhanced_controls.hpp
+msgid "Click a location to use this item"
+msgstr "点击一处位置以使用此物品"
+
+#: source/ww2/sdl3/enhanced/enhanced_controls.hpp
+msgid "This item has no active use"
+msgstr "此物品没有主动效果"
+
+#: source/ww2/sdl3/enhanced/enhanced_controls.hpp
+msgid "Cannot drop the item here"
+msgstr "无法在此处丢弃该物品"
+
+#: source/ww2/sdl3/enhanced/enhanced_controls.hpp
+msgid "Construction ordered"
+msgstr "已下达建造指令"
+
+#: source/ww2/sdl3/enhanced/enhanced_controls.hpp
+msgid "Cannot build here"
+msgstr "无法在此处建造"
+
+#: source/ww2/sdl3/enhanced/enhanced_controls.hpp
+msgid "Cannot target this tile"
+msgstr "无法以此地块为目标"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Can pacify and tame wild animals."
+msgstr "可以安抚并驯服野生动物。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Can pacify wild animals."
+msgstr "可以安抚野生动物。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Wild animals leave this unit alone unless provoked."
+msgstr "除非受到挑衅，否则野生动物不会攻击此单位。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Can place or throw carried bombs, depending on the unit."
+msgstr "可以放置或投掷携带的炸弹，具体取决于单位类型。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Determines which buildings the unit can build."
+msgstr "决定该单位可以建造哪些建筑。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Determines which vehicles and field structures the unit can build."
+msgstr "决定该单位可以建造哪些载具和野战设施。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Increases damage against buildings, vehicles, and other structures."
+msgstr "提高对建筑、载具及其他设施的伤害。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Signals hidden units and traps nearby with a sound."
+msgstr "发现附近的隐蔽单位和陷阱时会发出声音提示。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Reveals land mines, armed explosives, and concealed units."
+msgstr "显露地雷、已布设的炸药和隐蔽单位。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Reveals armed mines and bombs as well as concealed units."
+msgstr "显露已布设的地雷、炸弹以及隐蔽单位。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Detects units with comparable or lower Stealth within sight."
+msgstr "侦测视野内潜行等级相当或更低的单位。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Reduces the cost of recruiting eligible units with Persuade."
+msgstr "降低使用说服招募符合条件单位的消耗。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Masked. Hidden from enemy minimaps."
+msgstr "伪装。不会显示在敌方小地图上。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Disguised. Appears to enemies as a townsperson."
+msgstr "乔装。在敌人眼中显示为平民。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Hidden. Appears translucent and stays off enemy minimaps."
+msgstr "隐匿。呈现半透明状态，且不会显示在敌方小地图上。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Invisible to enemies until revealed."
+msgstr "在被显露前对敌人不可见。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Morph. Can disguise itself as part of the terrain."
+msgstr "变形。可以将自身伪装为地形的一部分。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Makes the unit harder for enemies to detect."
+msgstr "使该单位更难被敌人侦测到。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Warns of hidden units and traps nearby."
+msgstr "对附近的隐蔽单位和陷阱发出警告。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Persuasion Skill"
+msgstr "说服技能"
+
+#. {0} is the skill level, {1} what the skill does.
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+#, python-brace-format
+msgid "Level {0}. {1}"
+msgstr "{0}级。{1}"
+
+#. {0} is the skill level (0).
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+#, python-brace-format
+msgid "Level {0}. Requires training to use."
+msgstr "{0}级。需要训练后才能使用。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Item"
+msgstr "物品"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Restores 10 to 40 health per use."
+msgstr "每次使用恢复10至40点生命值。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Damages nearby units."
+msgstr "对附近的单位造成伤害。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Damages and freezes nearby units."
+msgstr "对附近的单位造成伤害并使其冻结。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Clears nearby vegetation."
+msgstr "清除附近的植被。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Adds 1 armor while carried."
+msgstr "携带时增加1点护甲。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Reduces supply usage."
+msgstr "减少补给消耗。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Obscures an area of the map."
+msgstr "遮蔽地图上的一片区域。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Teleports up to six spaces across obstacles."
+msgstr "可越过障碍物传送最多6格距离。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Improves construction and deconstruction for skilled units."
+msgstr "提升熟练单位的建造和拆除效率。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+#, python-brace-format
+msgid "Amount: {0}"
+msgstr "数量：{0}"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Group Move on"
+msgstr "编队移动：开"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Group Move off"
+msgstr "编队移动：关"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Use formation movement for Move orders."
+msgstr "执行移动指令时采用阵型移动。"
+
+#. {0} is an amount of Influence.
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+#, python-brace-format
+msgid "Cost: {0} Influence"
+msgstr "消耗：{0}影响力"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Attack"
+msgstr "攻击"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Attack an enemy or attack-move to a location."
+msgstr "攻击敌人或向指定位置攻击移动。"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Load saved game"
+msgstr "读取存档"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Load tutorial"
+msgstr "加载教程"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Initial briefing"
+msgstr "初始简报"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Earned cinematics"
+msgstr "已解锁过场动画"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Sound options"
+msgstr "声音选项"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Game options"
+msgstr "游戏选项"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Quit game"
+msgstr "退出游戏"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Main menu"
+msgstr "主菜单"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Credits"
+msgstr "制作人员"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Start game"
+msgstr "开始游戏"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Multiplayer"
+msgstr "多人游戏"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Overlords"
+msgstr "霸主"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "S.U.N."
+msgstr "S.U.N."
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Descendants"
+msgstr "后裔"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Marines"
+msgstr "陆战队"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Opening cinematic"
+msgstr "开场动画"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Scenario editor"
+msgstr "剧本编辑器"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Tutorial"
+msgstr "教程"
+
+#. the menu button that changes the language; {0} is the language's own name.
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+#, python-brace-format
+msgid "Language: {0}"
+msgstr "语言：{0}"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Apply options"
+msgstr "应用选项"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "CHOOSE YOUR CAMPAIGN"
+msgstr "选择你的战役"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "CAMPAIGN BRIEFING"
+msgstr "战役简报"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "GAME OPTIONS"
+msgstr "游戏选项"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "SOUND OPTIONS"
+msgstr "声音选项"
+
+#. the edition's name, shown in the menus' top right corner.
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "ENHANCED"
+msgstr "增强版"
+
+#: source/ww2/sdl3/enhanced/enhanced_ui.hpp
+msgid "Unavailable"
+msgstr "不可用"
+
+#: source/ww2/sdl3/enhanced/enhanced_view.hpp
+#, python-brace-format
+msgid "Butanium use: {0}"
+msgstr "布坦消耗：{0}"
+
+#: source/ww2/sdl3/enhanced/enhanced_view.hpp
+#, python-brace-format
+msgid "Supplies use: {0}"
+msgstr "补给消耗：{0}"
+
+#: source/ww2/sdl3/enhanced/enhanced_view.hpp
+#, python-brace-format
+msgid "Armor: {0}"
+msgstr "护甲：{0}"
+
+#: source/ww2/sdl3/enhanced/enhanced_view.hpp
+#, python-brace-format
+msgid "Attack: {0}"
+msgstr "攻击：{0}"
+
+#: source/ww2/sdl3/enhanced/enhanced_view.hpp
+msgid "Attacking"
+msgstr "攻击中"
+
+#: source/ww2/sdl3/enhanced/enhanced_view.hpp
+msgid "Boarding"
+msgstr "登载中"
+
+#: source/ww2/sdl3/enhanced/enhanced_view.hpp
+msgid "Gathering"
+msgstr "采集中"
+
+#: source/ww2/sdl3/enhanced/enhanced_view.hpp
+msgid "Repairing"
+msgstr "维修中"
+
+#: source/ww2/sdl3/enhanced/enhanced_view.hpp
+msgid "Moving"
+msgstr "移动中"
+
+#: source/ww2/sdl3/enhanced/enhanced_view.hpp
+msgid "Idle"
+msgstr "空闲"
+
+#: source/ww2/sdl3/enhanced/enhanced_view.hpp
+msgid "Busy"
+msgstr "忙碌"
+
+#. {0} is what the unit is doing, such as "Moving".
+#: source/ww2/sdl3/enhanced/enhanced_view.hpp
+#, python-brace-format
+msgid "Status: {0}"
+msgstr "状态：{0}"

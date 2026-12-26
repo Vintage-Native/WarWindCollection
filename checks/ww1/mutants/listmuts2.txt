@@ -1,0 +1,7 @@
+l_arg8 ||| memory.w32(n + 8, 0, 0x45e50d); ||| memory.w32(n + 8, 1, 0x45e50d);
+l_push ||| memory.w32(n + 4, old, 0x45ea68); ||| memory.w32(n + 4, old ? memory.u32(old + 4, 0) : 0, 0x45ea68);
+l_k5 ||| std::uint32_t inner_edi = edi, inner_ebp = ebp; ||| std::uint32_t& inner_edi = edi; std::uint32_t& inner_ebp = ebp;
+l_order ||| if (head != 0) m.w32(tail + 8, n, 0x45e591);\n            else tail = n; ||| if (head != 0) { m.w32(n + 8, head, 0); head = n; tail = n; }\n            else tail = n;
+l_fz ||| memory.w32(node, 0, 0x45ec14); ||| (void)0;
+l_f34 ||| if (kind == 3 || kind == 4) heap.free(data); ||| if (kind == 3) heap.free(data);
+l_cfree ||| heap.free(list);\n            list = next; ||| list = next;

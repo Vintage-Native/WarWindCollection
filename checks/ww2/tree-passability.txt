@@ -1,0 +1,20 @@
+Tree passability, verified 2026-12-06
+
+Original function0x47c6e0(x,y) returns underlying terrain class when scenery
+permits movement. Cell scenery dword0x72b192+6*(128*y+x) is loaded0x47c72f.
+0x47c7ee compares scenery with0x172. Below that bound,0x47c7f6 reads
+byte0x4c77a8+scenery; zero blocks at0x47c800, nonzero returns terrain class.
+Resource tree scenery0..8 and harvested scenery25..27 all have byte1.
+Thus these tree cells do not block ordinary ground movement. Scenery36 has
+byte0 and does block movement. Unit occupancy and base terrain still apply.
+
+Confidence: verified original table, assembly, and entire-function QEMU calls.
+Procedure: python3 checks/ww2/check-tree-passability.py. Forces ground tile/class
+fixture at(12,8), varies scenery, calls original0x47c6e0 and asserts12 passable
+resource/harvested cases, blocked36, empty370 passable. Does not prove every
+unit-specific traversal mode or sprite overlap footprint.
+
+Port uses same table: source/ww2/core/world.hpp scenery_allows_movement and
+source/ww2/core/world.cpp terrain_class. No change required for this observed rule.
+This differs from the stale-tree-image defect: both standing resource trees and
+harvested scenery permit movement in the tested original ground classification.

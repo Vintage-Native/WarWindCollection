@@ -1,0 +1,36 @@
+Tree harvesting review, 2026-12-06
+
+Question: local War General gathers resources but the tree remains unchanged.
+Conclusion: original successful local pickup replaces resource scenery0..8 with
+25 + (x+y)%3 and requests a terrain redraw. The SDL renderer has a stale scenery
+cache: scenery is baked from loaded level bytes, not updated from world changes.
+No implementation fix made in this review.
+
+Original function0x429780, gathering branch0x429b8b:
+0x429c24..0x429c64 reads cell scenery at0x72b192+6*(128*y+x), compares owner
+(entity base0x5c8d60,stride640,+0x4a) to local side0x4b7a70; signed idiv3 and
+add0x19 compute local replacement. Nonlocal owner instead uses old ID+1000.
+Successful first-slot pickup writes new scenery at0x429df3, calls0x46aef0 at
+0x429dfa. Second-slot equivalent write/call:0x429f10/0x429f17.
+Cargo fields+0xba,+0xbe,+0xc2; gather completion flag entity+0x5a bit8.
+Confidence: verified assembly; original QEMU gather-pickup cases verify scenery
+state transitions. Live graphical original/SDL comparison was not performed.
+
+Port: source/ww2/core/economy.cpp:365 writes scenery_changes after make_item succeeds.
+source/ww2/sdl3/render_queue.cpp:173 bake_terrain reads scenery from original level
+bytes at8725+6*cell and draws it into terrain_surface. render_world blits this
+surface at266. No source/ww2/sdl3 reference consumes scenery_changes. bake_terrain
+call sites are mission/load setup, not completed harvesting.
+Confidence: verified source wiring; reported visual symptom is consistent with it.
+
+Verification: python3 checks/ww2/check-gather-pickup.py runs original0x429780 with
+completed/waiting/full inventory cases and writes checks/ww2/movement/original-gather-pickup.json.
+Compare successful local cases' scenery field to25+(faced.x+faced.y)%3;
+waiting/full cases do not represent a completed resource pickup.
+A future fix needs renderer-level before/after pixel coverage in addition to
+simulation state checks, and all AGENTS.md completion checks.
+
+Additional isolated check: python3 checks/ww2/check-tree-harvest-scenery.py.
+54 original local/nonlocal scenery replacement decisions pass. It executes the
+unaltered decision instructions0x429c24..0x429c6f and returns at0x429c73;
+it does not simulate item creation or terrain drawing.

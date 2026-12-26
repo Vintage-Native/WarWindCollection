@@ -1,0 +1,76 @@
+e_k0 ||| if (k == 0) return 0;  // 0x47a33a ||| if (k == 0 && j == 99) return 0;  // 0x47a33a
+e_r6 ||| if (sj >= 6 && sj <= 10) { ||| if (sj >= 6 && sj <= 9) {
+e_off ||| if (static_cast<std::uint16_t>(value_of(first_off_map(m, k, c))) == 0) return 0; ||| if (static_cast<std::uint16_t>(value_of(first_off_map(m, k, c))) == 1) return 0;
+e_tytab ||| 4u * m.u32(row + 8, 0x47a386) + 0x4b79ec; ||| 4u * m.u32(row + 8, 0x47a386) + 0x4b79f0;
+e_tyblk ||| type)))) != 0 ? 0 : 1; ||| type)))) > 1 ? 0 : 1;
+e_r11 ||| if (sj >= 11 && sj <= 17) { ||| if (sj >= 11 && sj <= 16) {
+e_base ||| const std::uint32_t base = 10u * side(0x47a3cb) + 0xc; ||| const std::uint32_t base = 10u * side(0x47a3cb) + 0xb;
+e_ty ||| base + m.u16(row + 8, 0x47a3e5) - 1); ||| base + m.u16(row + 8, 0x47a3e5));
+e_req ||| if (value_of(type_requirements(m, q, type, 0)) != 0) return 0; ||| if (value_of(type_requirements(m, q, type, 0)) & 0xffff) return 0;
+e_price ||| if (price > left) return 0;  // unsigned ||| if (price >= left) return 0;  // unsigned
+e_signed ||| if (price > left) return 0;  // unsigned ||| if (static_cast<std::int32_t>(price) > static_cast<std::int32_t>(left)) return 0;  // unsigned
+e_c1 ||| m.u32(row + 8, 0x47a422) - 1)); ||| m.u32(row + 8, 0x47a422)));
+e_h ||| m.u8(q + base + 0x4b, 0x47a451); ||| m.u8(q + base + 0x4a, 0x47a451);
+e_r ||| m.u8(0x4b3c91 + (base << 5), 0x47a464); ||| m.u8(0x4b3c71 + (base << 5), 0x47a464);
+e_set ||| if ((j == 11 || j == 12 || j == 14 || j == 16) && n <= ||| if ((j == 11 || j == 12 || j == 14 || j == 15) && n <=
+e_j11 ||| if (j == 11 || h <= 0 || n <= 0 || n + h <= 2) return 0; ||| if (h <= 0 || n <= 0 || n + h <= 2) return 0;
+e_hle ||| if (j == 11 || h <= 0 || n <= 0 || n + h <= 2) return 0; ||| if (j == 11 || h < 0 || n <= 0 || n + h <= 2) return 0;
+e_nh ||| if (j == 11 || h <= 0 || n <= 0 || n + h <= 2) return 0; ||| if (j == 11 || h <= 0 || n <= 0 || n + h <= 1) return 0;
+e_nle ||| if (j == 11 || h <= 0 || n <= 0 || n + h <= 2) return 0; ||| if (j == 11 || h <= 0 || n + h <= 2) return 0;
+e_gua ||| m.w8(g + 0xa, 0x80, 0x47a6e9); ||| m.w8(g + 0xa, 0x00, 0x47a6e9);
+e_gub ||| m.w32(g + 6, 0xc0, 0x47a704); ||| m.w32(g + 6, 0xc1, 0x47a704);
+e_guw ||| m.w16(g, 0, 0x47a6f0); ||| (void)g;
+e_who ||| if (static_cast<std::uint16_t>(who) == 0) return give_up(); ||| if (static_cast<std::uint16_t>(who) == 0) return 0;
+e_cat ||| std::uint32_t r = value_of(build_blocked(m, static_cast<std::uint16_t>(k), category, ||| std::uint32_t r = value_of(build_blocked(m, static_cast<std::uint16_t>(k), category + 1,
+e_sub ||| m.u8(thing_at(static_cast<std::uint16_t>(who)), 0x47a50e))); ||| m.u8(thing_at(static_cast<std::uint16_t>(who)) + 1, 0x47a50e)));
+e_10k ||| if (r == 0x10000) { ||| if (r == 0x10001) {
+e_c3 ||| m.u16(0x5441b5 + 0x101u * (k - 1), 0x47a53d) ||| m.u16(0x5441b1 + 0x101u * (k - 1), 0x47a53d)
+e_brk ||| m.u8(thing_at(x), 0x47a575)));\n                    break; ||| m.u8(thing_at(x), 0x47a575)));
+e_who2 ||| who = (((k - 1) & 0xffff0000u)) | x; ||| (void)x;
+e_rne ||| if (r != 0) return give_up(); ||| if (r & 0xffff) return give_up();
+e_site ||| const Site site = find_site(m, static_cast<std::uint16_t>(who), m.u16(row + 8, 0x47a5a9)); ||| const Site site = find_site(m, static_cast<std::uint16_t>(who), m.u16(row + 8, 0x47a5a9) ^ 1);
+e_sitef ||| if (!site.found) return give_up(); ||| if (!site.found) return 0;
+e_score ||| if (value_of(action_score(m, j, k)) != 0xffffffffu) return 1; ||| if (value_of(action_score(m, j, k)) != 0) return 1;
+e_r2w ||| m.w16(g, 0, 0x47a5f9); ||| (void)g;
+e_r2a ||| m.w8(g + 0xa, 0x80, 0x47a61a); ||| m.w8(g + 0xa, 0x81, 0x47a61a);
+e_bits ||| m.w32(bits, m.u32(bits, 0x47a627) & ~m.u32(row + 0xc, 0x47a621), 0x47a637); ||| (void)bits;
+e_bitsn ||| & ~m.u32(row + 0xc, 0x47a621), 0x47a637); ||| & m.u32(row + 0xc, 0x47a621), 0x47a637);
+e_slots ||| for (std::uint32_t slot = 0; slot < 0x46; slot += 2) {\n            const std::uint16_t t = m.u16(g + 0xb + slot, 0x47a64e); ||| for (std::uint32_t slot = 0; slot < 0x44; slot += 2) {\n            const std::uint16_t t = m.u16(g + 0xb + slot, 0x47a64e);
+e_slotw ||| m.w16(g + 0xb + slot, 0, 0x47a692); ||| (void)slot;
+e_flag ||| value_of(flag_op(m, unit + 0x23, 0x2000000, 2));\n            m.w16(g + 0xb + slot, 0, 0x47a692); ||| value_of(flag_op(m, unit + 0x23, 0x2000000, 1));\n            m.w16(g + 0xb + slot, 0, 0x47a692);
+e_shortc ||| return side(at) == 3 && m.u8(q + 0x7c, at + 6) != 0 && m.u8(q + 0x7b, at + 0xc) != 0; ||| return side(at) == 3 && m.u8(q + 0x7c, at + 6) != 0;
+e_hx ||| m.u16(T + 4, at + 0x16), m.u16(T + 6, at + 0xf), ||| m.u16(T + 6, at + 0x16), m.u16(T + 4, at + 0xf),
+e_force ||| static_cast<std::uint8_t>(k), 1)); ||| static_cast<std::uint8_t>(k), 0));
+e_m22 ||| {{0x1f838, 0x7819, 0x4e04, 0x3e50}, ||| {{0x1f838, 0x7819, 0x3e50, 0x4e04},
+e_m23 ||| {3, 2, 1, 5}, ||| {3, 2, 5, 1},
+e_m24 ||| {0x7c4, 0x1e4, 0x1fa, 0x4180}}; ||| {0x7c4, 0x1fa, 0x1e4, 0x4180}};
+e_s4 ||| const std::uint32_t mask = s > 3 ? 0 : kMasks[j - 0x22][s]; ||| const std::uint32_t mask = s > 3 ? 1 : kMasks[j - 0x22][s];
+e_maskeq ||| if ((m.u32(q + 0x90, pc) & mask) == mask) return 0; ||| if ((m.u32(q + 0x90, pc) & mask) != 0) return 0;
+e_sc22 ||| if (shortcut(pc + 0x10)) return 1; ||| if (shortcut(pc + 0x10)) return 0;
+e_22a ||| if (m.u8(q + base + 0x4a, 0x47a797) == 0 && m.u8(q + base + 0x4b, 0x47a79d) == 0) return 0; ||| if (m.u8(q + base + 0x4a, 0x47a797) == 0) return 0;
+e_22b ||| if (m.u8(q + base + 0x4a, 0x47a797) == 0 && m.u8(q + base + 0x4b, 0x47a79d) == 0) return 0; ||| if (m.u8(q + base + 0x4b, 0x47a79d) == 0) return 0;
+e_23a ||| if (m.u8(q + base + 0x4f, 0x47a897) == 0 && m.u8(q + base + 0x4d, 0x47a89d) == 0) return 0; ||| if (m.u8(q + base + 0x4f, 0x47a897) == 0) return 0;
+e_23b ||| if (m.u8(q + base + 0x4f, 0x47a897) == 0 && m.u8(q + base + 0x4d, 0x47a89d) == 0) return 0; ||| if (m.u8(q + base + 0x4d, 0x47a89d) == 0) return 0;
+e_24 ||| } else if (m.u8(q + base + 0x51, 0x47a994) == 0) { ||| } else if (m.u8(q + base + 0x50, 0x47a994) == 0) {
+e_cat22 ||| const std::uint16_t category = j == 0x22 ? 4 : j == 0x23 ? 3 : 5; ||| const std::uint16_t category = j == 0x22 ? 5 : j == 0x23 ? 3 : 4;
+e_cat23 ||| const std::uint16_t category = j == 0x22 ? 4 : j == 0x23 ? 3 : 5; ||| const std::uint16_t category = j == 0x22 ? 4 : j == 0x23 ? 2 : 5;
+e_t22 ||| const std::uint32_t table = j == 0x22 ? 0x4b61b6 : j == 0x23 ? 0x4b61ac : 0x4b61c0; ||| const std::uint32_t table = j == 0x22 ? 0x4b61c0 : j == 0x23 ? 0x4b61ac : 0x4b61b6;
+e_t23 ||| const std::uint32_t table = j == 0x22 ? 0x4b61b6 : j == 0x23 ? 0x4b61ac : 0x4b61c0; ||| const std::uint32_t table = j == 0x22 ? 0x4b61b6 : j == 0x23 ? 0x4b61ae : 0x4b61c0;
+e_upr ||| return price > money(pc + 0x97) ? 0 : 1; ||| return price >= money(pc + 0x97) ? 0 : 1;
+e_tcs ||| return static_cast<std::uint32_t>(static_cast<std::int32_t>(static_cast<std::int16_t>(m.u16(table + 2u * s, at)))); ||| return static_cast<std::uint32_t>(m.u16(table + 2u * s, at));
+e_pend ||| return m.u32(q + 0x2c, pc) - pend; ||| return m.u32(q + 0x2c, pc) - pend / 2;
+e_20b ||| if (m.u8(q + 0x90, 0x47aa2e) & 2) return 0; ||| if (m.u8(q + 0x90, 0x47aa2e) & 4) return 0;
+e_20s ||| if (s == 3 && m.u8(q + 0x7c, 0x47aa45) != 0 && m.u8(q + 0x7b, 0x47aa4b) != 0) return 1; ||| if (s == 3 && m.u8(q + 0x7c, 0x47aa45) != 0) return 1;
+e_20c ||| if (m.u8(q + base + 0x4a, 0x47aa61) == 0 || m.u8(q + base + 0x4b, 0x47aa6b) == 0) return 0; ||| if (m.u8(q + base + 0x4a, 0x47aa61) == 0 && m.u8(q + base + 0x4b, 0x47aa6b) == 0) return 0;
+e_20h ||| house_of_category(m, 5, static_cast<std::uint8_t>(k)))) == 0xffff) return 0; ||| house_of_category(m, 4, static_cast<std::uint8_t>(k)))) == 0xffff) return 0;
+e_20i ||| (void)house(3, 0x47aa93);  // the result is not used ||| if (static_cast<std::uint16_t>(house(3, 0x47aa93)) == 0) return 0;
+e_20t ||| const std::uint32_t price = table_cost(0x4b61ac, side(0x47aac3), 0x47aac6); ||| const std::uint32_t price = table_cost(0x4b61b6, side(0x47aac3), 0x47aac6);
+e_21b ||| if (m.u8(q + 0x90, 0x47ab0d) & 8) return 0; ||| if (m.u8(q + 0x90, 0x47ab0d) & 2) return 0;
+e_21c ||| if (m.u8(q + base + 0x4b, 0x47ab3f) == 0) return 0; ||| if (m.u8(q + base + 0x4a, 0x47ab3f) == 0) return 0;
+e_21h ||| if (static_cast<std::uint16_t>(house(3, 0x47ab4c)) == 0) return 0; ||| if (static_cast<std::uint16_t>(house(4, 0x47ab4c)) == 0) return 0;
+e_37e ||| special_unit(m, k, k - 1)); ||| special_unit(m, k, k));
+e_37z ||| if (static_cast<std::uint16_t>(t) == 0) return 0;\n        if (value_of(special_ready ||| if (static_cast<std::uint16_t>(t) == 99) return 0;\n        if (value_of(special_ready
+e_37r ||| static_cast<std::int16_t>(t))), q)) == 0)\n            return 0; ||| static_cast<std::int16_t>(t))), q)) == 0)\n            return 1;
+e_37p ||| return price > left ? 0 : 1; ||| return price >= left ? 0 : 1;
+e_allj ||| for (std::uint32_t j = 0; j < 0x27; ++j) { ||| for (std::uint32_t j = 0; j < 0x26; ++j) {
+e_alla ||| memory.w8(0x587b4b + 0x7628u * k + 11u * j, ||| memory.w8(0x587b4c + 0x7628u * k + 11u * j,

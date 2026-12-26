@@ -1,0 +1,6 @@
+s_yrng ||| for (std::int32_t y = y0; y <= y1; ++y) ||| for (std::int32_t y = y0; y < y1; ++y)
+s_xrng ||| for (std::int32_t x = x0; x <= x1; ++x) { ||| for (std::int32_t x = x0; x < x1; ++x) {
+s_swap ||| static_cast<std::uint8_t>(x),\n                                                       static_cast<std::uint8_t>(y))) & 0xffff; ||| static_cast<std::uint8_t>(y),\n                                                       static_cast<std::uint8_t>(x))) & 0xffff;
+s_sub ||| if (subtype != -1 && static_cast<std::uint32_t>(subtype) != memory.u8(at, 0x45eca4)) continue; ||| (void)subtype;
+s_dup ||| if (value(find_value(memory, t, list)) != 0) continue; ||| (void)0;
+s_order ||| memory.w32(n + 4, list, 0x45ea68);\n                list = n; ||| memory.w32(n + 4, 0, 0x45ea68);\n                if (list) { std::uint32_t e = list; while (memory.u32(e + 4, 0)) e = memory.u32(e + 4, 0); memory.w32(e + 4, n, 0); } else list = n;

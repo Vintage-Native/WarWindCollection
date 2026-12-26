@@ -1,0 +1,8 @@
+a_on ||| if (memory.u8(0x4b2663, 0x41fbf1) != 0) { ||| if (memory.u8(0x4b2663, 0x41fbf1) == 0) {
+a_reset ||| for (std::uint32_t k = 0; k < 0xd; ++k) value(reset_ai_block(memory, k)); ||| for (std::uint32_t k = 1; k < 0xd; ++k) value(reset_ai_block(memory, k));
+a_rel ||| for (std::uint32_t at = 0; at != 0xc0c; at += 0x101) ||| for (std::uint32_t at = 0; at != 0xb0b; at += 0x101)
+a_setup ||| value(setup_ai_block(memory, maps, 0, 1, 1, 0)); ||| value(setup_ai_block(memory, maps, 0, 0, 1, 0));
+a_start ||| value(start_network_players(memory, maps, report));  // 0x41fc3c ||| (void)report;
+a_p8 ||| for (std::uint32_t player = 1, at = 0; player <= 8; ++player, at += 0x101) ||| for (std::uint32_t player = 1, at = 0; player < 8; ++player, at += 0x101)
+a_70 ||| memory.u16(0x544192 + at, 0x41fc5a) == 0 && ||| memory.u8(0x544192 + at, 0x41fc5a) == 0 &&
+a_lvl ||| missing(2, 0x8000044c, player)) ||| missing(1, 0x8000044c, player))

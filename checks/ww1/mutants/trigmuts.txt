@@ -1,0 +1,15 @@
+t_slot0 ||| if (m.u32(kSlots + 4 * i, i == 0 ? 0x460389 : 0x4603ae) == 0) { ||| if (i > 0 && m.u32(kSlots + 4 * i, i == 0 ? 0x460389 : 0x4603ae) == 0) {
+t_49 ||| for (std::uint32_t i = 0; i < 0x32; ++i)\n        if ||| for (std::uint32_t i = 0; i < 0x31; ++i)\n        if
+t_full ||| return 0x32;\n} ||| return 0x31;\n}
+t_warn ||| if (report(1, 0x4b1268)) throw Unmapped{0x4603ca}; ||| if (report(2, 0x4b1268)) throw Unmapped{0x4603ca};
+t_none ||| if (things == 0) {\n        heap.free(record);  // 0x4603f5\n        return 0;\n    } ||| (void)0;
+t_cond ||| m.w32(record, condition, 0x4603ff); ||| m.w32(record, condition ^ 1, 0x4603ff);
+t_c01 ||| m.w8(record + 0x11, c1, 0x46040e); ||| m.w8(record + 0x11, c1 ^ c0, 0x46040e);
+t_args ||| m.w32(record + 8, args, 0x460404); ||| m.w32(record + 8, args ? m.u32(args + 8, 0) : 0, 0x460404);
+t_push ||| value(push_value(m, heap, t + 0x51, slot)); ||| value(push_value(m, heap, t + 0x51, slot + 1));
+t_29 ||| m.w32(t + 0x29, action, 0x460447); ||| m.w32(t + 0x29, condition, 0x460447);
+t_800 ||| value(flag_op(m, t + 0x10, 0x800, 2));  // 0x46046d ||| value(flag_op(m, t + 0x10, 0x800, 1));  // 0x46046d
+t_fargs ||| value(free_args(memory, heap, memory.u32(record + 8, 0x460186)));  // 0x460189 ||| (void)0;
+t_fslot ||| memory.w32(kSlots + 4 * i, 0, 0x4601b0); ||| (void)0;
+t_m1 ||| make_trigger(memory, heap, condition, action, copy, one, c, 1, report);  // 0x4604c2 ||| make_trigger(memory, heap, condition, action, copy, one, c, c, report);
+t_mcopy ||| const std::uint32_t copy = value(copy_args(memory, heap, args, action, condition));  // 0x4604b9 ||| const std::uint32_t copy = args;

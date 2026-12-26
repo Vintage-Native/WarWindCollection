@@ -1,0 +1,113 @@
+Tooltip audit — 2026-12-06
+
+Result: NOT equivalent to the original executable. Implementation was not changed
+in this review. Earlier construction/building tooltip fixes remain intact.
+
+Scope: source/ww2/core and source/ww2/sdl3 hover/help references; mission dispatch and
+status handling, main menu hints, campaign highlight, command ring, startup tips,
+Hall tooltip/render integration, options and overlay hover routing. This is a
+code-path review, not exhaustive runtime verification of every screen/state.
+
+Confirmed findings (all P2):
+
+1. Ability submenu labels are empty.
+   source/ww2/sdl3/hud_and_menus.cpp:711 refresh_submenu_icons constructs ability
+   icons without assigning label; mission_hover_tooltip returns that empty label.
+   Original 0x456130, instructions 0x456e41..0x456ebc: panel record kind 5 uses
+   resource 0x8000000c + index. Records: 0x4c5cf8, stride13, kind+0,index+1;
+   panel mode 0x4c6168=3. Core refresh_ability_submenu_records sets kind5.
+   Confidence: verified assembly + QEMU (ability_0/1/7/20).
+   Reproduce: open a unit's ability menu and hover an enabled ability icon.
+
+2. Infantry carried-item and skill-badge help is missing.
+   source/ww2/sdl3/hud_and_menus.cpp:1457 infantry branch contains neither inventory
+   lookup nor skill-row lookup. On skill page it only suppresses stance help.
+   Original 0x456130: 0x45622d..0x4563aa item slots; empty slot =>0x800003c3,
+   occupied =>0x800000da + item type. Entity base0x5c8d60,stride640,type+0,
+   cargo IDs+0xba/+0xbe/+0xc2; capacity0x4bc53c+184*type.
+   0x4563af..0x45661d skill text concatenates two resources. Page flag0x729178;
+   row kind/level0x5c6d20/24,stride8; cursor grid (511,223), stride17.
+   Confidence: verified assembly + QEMU: six item cases, 126 skill cases.
+   Reproduce: hover carried item or empty available slot; then hover skill badges.
+
+3. Several vehicle controls have no help.
+   source/ww2/sdl3/hud_and_menus.cpp:1476 vehicle branch omits original regions
+   (605..617,121..141), (605..617,144..164), (605..617,167..187),
+   (609..623,302..316), (552..575,196..219).
+   Original 0x456130: 0x456bb3..0x456c7d gives resources0x6e5/6e6/6e7/6e0;
+   0x456a49..0x456a83 gives0x6dd when entity+0x11e>0 (preserve this odd mapping).
+   Owner gate0x45696d..0x456983 compares entity+0x4a with local side0x4b7a70;
+   entity ID is0x4c6178, stride640.
+   Confidence: verified assembly + QEMU, local/enemy owner cases for all five.
+
+4. Construction tooltip hit bounds differ from the executable.
+   source/ww2/sdl3/hud_and_menus.cpp:1410 uses icon rectangles (28 pixels wide).
+   Original 0x456130, 0x456dea..0x456e31: column=(x-505)/30 but right bound
+   532+32*column. At (563,96), original accepts column1, frontend rejects it.
+   Same panel record fields as finding1. Confidence: verified assembly + QEMU
+   construction_column1_gap. Do not assume click bounds equal hover bounds.
+
+5. Hover dispatch uses selection rather than displayed panel state.
+   source/ww2/sdl3/hud_and_menus.cpp:1446..1503 builds a filtered selected vector and
+   dispatches by entity category. Original 0x45614b..0x456159 dispatches through
+   table0x456f38 by0x4c6168; unit fields come from entity ID0x4c6178.
+   Cases4,6,7 do not request help; infantry panel0 does not apply the frontend's
+   owner gate to stance help. Confidence: verified structural mismatch; exact
+   live transition examples require handler-level differential tests.
+
+6. Tooltip precedence differs at panel/minimap boundary.
+   source/ww2/sdl3/hud_and_menus.cpp:1428 returns minimap help for y325..453.
+   Original 0x456f70 at0x456f8a..0x456fb9 dispatches to0x456130 and returns
+   for x488..628,y87..327 before checking minimap. Thus y325..327 belongs to
+   panel dispatch, not minimap help. Confidence: verified assembly/static.
+   Verify with original wrapper and frontend at (510,325),(510,327),(510,328).
+
+Additional risks needing runtime verification:
+- refresh_submenu_icons returns from inspection/projects branches before clearing
+  submenu_icons/building_action_draws. A previous submenu can mask new hover text.
+  Evidence: hud_and_menus.cpp:657..676; original dispatch uses0x4c6168 instead.
+  Confidence: inferred transition bug, not a reproduced live defect.
+- Mission help is evaluated only in handle_mouse_move. A stationary cursor over
+  a changed panel can retain old text; expiry in step_simulation can clear text
+  without recomputing it. Original call0x46abfc invokes0x456f70 with cursor/HUD
+  gating; status state0x4c6124/28 and clearing at0x45734d..0x45738c differ from
+  the frontend's string/timer representation. Full event ordering remains unknown.
+
+Coverage and limits:
+- Construction: existing application check covers46 actual icons; existing original
+  oracle covers faction/kind/index combinations, but not all hover boundaries.
+- Building actions: existing678-decision application comparison passes, including
+  Headquarters Extended Training. Not an exhaustive pixel/state comparison.
+- Hall: tooltip45bcf0 is implemented in hall_of_heroes_render.cpp:292 and called
+  during rendering at904. Handles control enable bits, dialogs, roster and skills.
+  Original control table0x4c4840,stride42,bounds+0x18..1e,id+0x20,hint+0x22.
+  Existing check-hall-render.py includes veteran-slot and skill-badge cases.
+  No exhaustive control/mode/event comparison was run; parity remains unproven.
+- Main menu: frontend loads bounds and hint labels from executable table file
+  offset0xba9a0,stride24,label+20; renders hint at(0,438). Existing menu check
+  executes0x424450 across640x480. Text rendering/timing not exhaustively audited.
+- Startup tips: frontend maps hover controls to0x41d/41c/421. Original calls
+  status sink at0x4244ec/0x424517/0x424534. Boundary/timing parity unproven.
+- Campaign, options, overlays: highlight routes found; absence of text in the
+  frontend alone is not proof the original omits help. Original parity unknown.
+- Command ring: frontend maps item bit to0x66+bit. Original ring lifecycle and
+  hit-boundary equivalence not established in this audit.
+- No claim that other unrelated status notices are tooltips.
+
+Reproducible evidence:
+  python3 checks/ww2/check-tooltip-audit.py
+  =>147 original decisions verified, written to checks/ww2/tooltip-audit.json.
+  This runs original0x456130 with only cursor/faction/string/status adapters;
+  original skill concatenation branches execute. No game strings are exported.
+  This is an original-behavior audit probe, NOT a passing C++ differential test.
+
+Baseline validation:
+  sh scripts/build-sdl3.sh --ww2: passed, no warnings in output.
+  SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy ./build/WarWindII-SDL3 --verify-diff:
+  passed. These existing checks do not cover findings1..6 comprehensively.
+  nm -u build/cmake/libww2_core.a: no SDL/Objective-C/NSApplication/NSWindow/
+  CreateWindow/MessageBox references found. No implementation dependency changed.
+
+Tooltip parity remains incomplete. Fixes should be followed by original-vs-C++
+checks at actual input handlers, including panel changes with a stationary cursor,
+owner/inspection state, disabled records, and inclusive rectangle boundaries.

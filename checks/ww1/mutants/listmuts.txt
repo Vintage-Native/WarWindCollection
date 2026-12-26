@@ -1,0 +1,14 @@
+l_arg8 ||| memory.w32(n + 8, 0, 0x45e50d); ||| memory.w32(n + 8, 1, 0x45e50d);
+l_argk ||| memory.w32(n + 4, kind, 0x45e516); ||| memory.w32(n + 4, kind & 3, 0x45e516);
+l_push ||| memory.w32(n + 4, old, 0x45ea68); ||| memory.w32(n + 4, 0, 0x45ea68);
+l_find ||| if (memory.u32(list, 0x45ea8d) == v) break; ||| if (memory.u32(list, 0x45ea8d) == v && memory.u32(list + 4, 0) == 0) break;
+l_esi ||| std::uint32_t& reg = head != 0 ? edi : ebp; ||| std::uint32_t& reg = head != 0 ? ebp : edi;
+l_append ||| while (memory.u32(last + 4, 0x45eb43) != 0) last = memory.u32(last + 4, 0x45eb49); ||| (void)0;
+l_k3 ||| m.w32(data + 4, m.u32(m.u32(src, 0x45e5c8) + 4, 0x45e5ca), 0x45e5d0); ||| (void)0;
+l_k4 ||| m.w16(data + 2, m.u16(m.u32(src, 0x45e632) + 2, 0x45e634), 0x45e638); ||| (void)0;
+l_k5 ||| std::uint32_t inner_edi = edi, inner_ebp = ebp; ||| std::uint32_t& inner_edi = edi; std::uint32_t& inner_ebp = ebp;
+l_k6 ||| default: made = false; ||| default: data = m.u32(src, 0);
+l_tail ||| if (head != 0) tail = m.u32(tail + 8, 0x45e75e);  // 0x45e754 ||| if (head != 0) tail = m.u32(tail + 8, 0x45e75e) ? m.u32(tail + 8, 0) : tail;
+l_order ||| if (head != 0) m.w32(tail + 8, n, 0x45e591);\n            else tail = n; ||| if (head != 0) { m.w32(n + 8, head, 0); head = n; tail = n; }\n            else tail = n;
+l_fz ||| memory.w32(node, 0, 0x45ec14); ||| (void)0;
+l_f34 ||| if (kind == 3 || kind == 4) heap.free(data); ||| if (kind == 3) heap.free(data);
